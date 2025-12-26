@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { env } from "@/env";
 import type { Metadata } from "next";
 import { Testimonials } from "@/components/new-landing/sections/Testimonials";
 import { Hero, HeroVideoPlayer } from "@/app/(landing)/home/Hero";
@@ -17,6 +19,11 @@ import { BrandScroller } from "@/components/new-landing/BrandScroller";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function NewLanding() {
+  // In development mode, skip landing page and go directly to login
+  if (env.NODE_ENV === "development") {
+    redirect("/login");
+  }
+
   return (
     <BasicLayout>
       <Hero
